@@ -2,6 +2,8 @@ from pathlib import Path
 import streamlit as st
 from utils.loader import load_data
 from utils.auth import is_allowed_user
+from utils.cleaning import clean_dataframe
+from utils.mapping import enrich_dataframe
 
 
 # Racine du projet = dossier qui contient app.py
@@ -131,15 +133,26 @@ if not is_allowed_user(st.user.email):
 # =========================
 if "df" not in st.session_state:
     with st.spinner("Chargement des données…"):
-        st.session_state["df"] = load_data("result_id")
+        df = load_data("result_id")
+        df = clean_dataframe(df)
+        df = enrich_dataframe(df)
+        st.session_state["df"] = df
 
 # =========================
 # Navigation multipage
 # =========================
 pages = [
-    st.Page("pages/page_1.py", title="TITRE_1", icon=":material/globe:", default=True),
-    st.Page("pages/page_2.py", title="TITRE_2", icon=":material/school:"),
-    st.Page("pages/page_3.py", title="TITRE_3", icon=":material/chat:"),
+    st.Page(
+        "pages/dashboard.py",
+        title="Dashboard",
+        icon=":material/dashboard:",
+        default=True,
+    ),
+    st.Page(
+        "pages/analyse_detaillee.py",
+        title="Analyse détaillée",
+        icon=":material/analytics:",
+    ),
 ]
 
 pg = st.navigation(pages, position="top")
