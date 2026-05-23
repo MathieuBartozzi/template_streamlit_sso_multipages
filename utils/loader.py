@@ -12,7 +12,9 @@ def load_data(file_key: str) -> pd.DataFrame:
     """
     try:
         file_id = st.secrets["google"][file_key]
-        url = f"https://drive.google.com/uc?id={file_id}"
+        # url = f"https://drive.google.com/uc?id={file_id}"
+        url = f"https://docs.google.com/spreadsheets/d/{file_id}"
+
 
         try:
             df = pd.read_csv(url)

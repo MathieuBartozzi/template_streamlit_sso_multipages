@@ -1,6 +1,8 @@
 from pathlib import Path
 import streamlit as st
 from utils.loader import load_data
+from utils.auth import is_allowed_user
+
 
 # Racine du projet = dossier qui contient app.py
 BASE_DIR = Path(__file__).resolve().parent
@@ -110,6 +112,17 @@ if not st.user.is_logged_in:
                 # st.image("image.png")
                 st.image(str(LOGO_PRINCIPAL))
 
+
+    st.stop()
+
+# =========================
+# Contrôle d'accès allowlist / domaine
+# =========================
+if not is_allowed_user(st.user.email):
+    st.error("Accès refusé : votre compte Google n'est pas autorisé pour cette application.")
+
+    if st.button("Se déconnecter", use_container_width=True):
+        st.logout()
 
     st.stop()
 
